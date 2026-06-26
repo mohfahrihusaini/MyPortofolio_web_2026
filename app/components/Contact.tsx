@@ -2,7 +2,7 @@
 
 import { useState, useRef } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, Variants } from "framer-motion";
 
 export default function Contact() {
   const [copiedText, setCopiedText] = useState<string | null>(null);
@@ -32,14 +32,14 @@ export default function Contact() {
 
   // Variasi untuk animasi teks per kata
   const words = "Let's Work Together.".split(" ");
-  const titleContainerVariants = {
+  const titleContainerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: { 
       opacity: 1, 
       transition: { staggerChildren: 0.2 } 
     }
   };
-  const wordVariants = {
+  const wordVariants: Variants = {
     hidden: { opacity: 0, y: 60, rotate: 5 },
     visible: { 
       opacity: 1, 
