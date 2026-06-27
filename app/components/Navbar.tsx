@@ -29,20 +29,20 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 flex items-center justify-between py-5 px-8 md:px-16 text-white border-b border-white/10 bg-black/40 backdrop-blur-md">
+    <nav className="fixed top-0 left-0 w-full z-50 flex items-center justify-between py-4 sm:py-5 px-4 sm:px-8 md:px-16 text-white border-b border-white/10 bg-black/40 backdrop-blur-md">
       {/* Logo / Title */}
       <div className="text-xl font-bold tracking-wider">
         Portofolio
       </div>
 
       {/* Navigation Links */}
-      <ul className="hidden md:flex items-center gap-2 text-sm uppercase tracking-widest text-gray-400 bg-black/20 p-1 rounded-full border border-white/5">
+      <ul className="flex items-center gap-1 sm:gap-2 text-[6px] sm:text-[10px] md:text-sm uppercase tracking-widest text-gray-400 bg-black/20 p-0.5 sm:p-1 rounded-full border border-white/5">
         {navLinks.map((link) => (
           <li key={link.name}>
             <Link 
               href={link.href} 
               onClick={() => setActive(link.name)}
-              className="relative px-5 py-2 inline-block rounded-full"
+              className="relative px-2 py-1 sm:px-5 sm:py-2 inline-block rounded-full"
             >
               <span 
                 className={`relative z-10 transition-colors duration-300 ${
@@ -70,7 +70,7 @@ export default function Navbar() {
           href="https://wa.me/6289635551386?text=Halo%20Fachri,%20saya%20tertarik%20bekerja%20sama%20dengan%20Anda!" 
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-white text-black px-6 py-2 rounded-full text-sm font-semibold hover:bg-gray-200 transition-colors"
+          className="bg-white text-black px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-semibold hover:bg-gray-200 transition-colors"
         >
           Hire Me
         </Link>

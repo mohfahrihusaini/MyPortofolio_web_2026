@@ -98,7 +98,7 @@ export default function ProjectShowcase() {
   return (
     <motion.section 
       id="work" 
-      className="w-full px-8 md:px-16 py-24 overflow-hidden relative"
+      className="w-full px-4 sm:px-8 md:px-16 py-16 sm:py-24 overflow-hidden relative"
       initial={{ opacity: 0, y: 100 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: false, amount: 0.15 }}
@@ -112,28 +112,28 @@ export default function ProjectShowcase() {
           initial="enter"
           animate="center"
           exit="exit"
-          className="flex flex-col-reverse md:flex-row items-center justify-between gap-12 w-full"
+          className="flex flex-row items-center justify-between gap-4 sm:gap-8 md:gap-12 w-full"
         >
           {/* Kiri: Teks & Info Proyek */}
           <div className="flex-1 w-full flex flex-col items-start">
-            <p className="text-gray-400 text-sm mb-2 font-medium">
+            <p className="text-gray-400 text-[10px] sm:text-xs md:text-sm mb-1 sm:mb-2 font-medium">
               {activeProject.year}
             </p>
-            <h2 className="text-4xl md:text-[3.2rem] font-serif mb-6 leading-tight whitespace-pre-line">
+            <h2 className="text-lg sm:text-3xl md:text-[3.2rem] font-serif mb-2 sm:mb-6 leading-tight whitespace-pre-line">
               {activeProject.title}
             </h2>
 
             {/* Deskripsi Proyek Singkat */}
-            <p className="text-gray-400 text-sm md:text-base mb-8 max-w-md leading-relaxed h-[80px]">
+            <p className="text-gray-400 text-[8px] sm:text-xs md:text-base mb-3 sm:mb-8 max-w-md leading-relaxed min-h-[50px] sm:min-h-[80px] h-auto">
               {activeProject.description}
             </p>
 
             {/* Tags / Kategori Layanan */}
-            <div className="flex flex-wrap gap-3 mb-10 min-h-[60px]">
+            <div className="flex flex-wrap gap-1 sm:gap-3 mb-4 sm:mb-10 min-h-[30px] sm:min-h-[60px]">
               {activeProject.tags.map((tag, idx) => (
                 <span
                   key={idx}
-                  className="border border-gray-600 rounded-full px-4 py-1.5 text-[10px] md:text-xs font-semibold text-gray-300 uppercase tracking-wider h-fit"
+                  className="border border-gray-600 rounded-full px-2 sm:px-4 py-0.5 sm:py-1.5 text-[6px] sm:text-[8px] md:text-xs font-semibold text-gray-300 uppercase tracking-wider h-fit"
                 >
                   {tag}
                 </span>
@@ -141,18 +141,18 @@ export default function ProjectShowcase() {
             </div>
             
             {/* Navigasi Manual & Tombol */}
-            <div className="flex items-center gap-8 w-full">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-8 w-full">
               {/* Tombol View Project */}
               <Link
                 href={activeProject.link}
-                className="text-sm font-semibold tracking-widest uppercase hover:text-white text-gray-300 transition-colors flex items-center gap-3"
+                className="text-[8px] sm:text-[10px] md:text-sm font-semibold tracking-widest uppercase hover:text-white text-gray-300 transition-colors flex items-center gap-1 sm:gap-3"
               >
                 VIEW PROJECT
-                <span className="text-lg">&rarr;</span>
+                <span className="text-xs sm:text-lg">&rarr;</span>
               </Link>
 
               {/* Slider Dots Indicator */}
-              <div className="flex items-center gap-2 ml-auto">
+              <div className="flex items-center gap-1 sm:gap-2 sm:ml-auto">
                 {projects.map((_, idx) => (
                   <button
                     key={idx}
@@ -160,8 +160,8 @@ export default function ProjectShowcase() {
                       if (idx > projectIndex) setPage([page + (idx - projectIndex), 1]);
                       else if (idx < projectIndex) setPage([page - (projectIndex - idx), -1]);
                     }}
-                    className={`h-2 rounded-full transition-all duration-500 ${
-                      idx === projectIndex ? "w-8 bg-white" : "w-2 bg-gray-600 hover:bg-gray-400"
+                    className={`h-1 sm:h-2 rounded-full transition-all duration-500 ${
+                      idx === projectIndex ? "w-4 sm:w-8 bg-white" : "w-1 sm:w-2 bg-gray-600 hover:bg-gray-400"
                     }`}
                   />
                 ))}
@@ -170,10 +170,10 @@ export default function ProjectShowcase() {
           </div>
 
           {/* Kanan: Gambar Isometric */}
-          <div className="flex-1 flex flex-col items-end w-full">
+          <div className="flex-[0.8] md:flex-1 flex flex-col items-end w-full">
             {/* Kotak Latar Belakang Gambar menggunakan background gambar custom */}
             <div 
-              className="relative w-full h-[280px] md:h-[400px] lg:h-[500px] rounded-3xl overflow-hidden flex justify-center items-center shadow-2xl group border border-white/5 bg-cover bg-center"
+              className="relative w-full h-[140px] sm:h-[240px] md:h-[400px] lg:h-[500px] rounded-xl sm:rounded-3xl overflow-hidden flex justify-center items-center shadow-2xl group border border-white/5 bg-cover bg-center"
               style={{ backgroundImage: `url('/assets/images/background_showcase.jpg')` }}
             >
               <Image
